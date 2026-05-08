@@ -1,0 +1,25 @@
+version: "2.4"
+
+services:
+  app:
+    image: app:${SERVICE}_${ARGS_USER_ID}_${ARGS_GROUP_ID}
+    container_name: app_${SERVICE}_${ARGS_USER_ID}_${ARGS_GROUP_ID}
+    build:
+      dockerfile: services/app/Dockerfile
+      context: .
+      args:
+        USER_ID: ${ARGS_USER_ID}
+        GROUP_ID: ${ARGS_GROUP_ID}
+    runtime: $DOCKER_RUNTIME
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - PYTHONPATH=/workspace
+      - GIT_PYTHON_REFRESH=quiet
+      - PROJECT_NAME=${SERVICE}
+      - WANDB_API_KEY
+      - WANDB_MODE
+    volumes:
+      - .:/workspace
+      - ./data/container_cache:/home/appuser/.cache
+    ports:
+      - "8080:8080"

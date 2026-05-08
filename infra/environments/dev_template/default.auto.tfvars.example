@@ -1,0 +1,17 @@
+
+# Example of how to set the fields in variables.tf.
+# Some defaults are present in variables.tf already.
+
+
+# Bucket to use as a data store and filesystem
+# IMPORTANT: make sure this bucket is in the same region as backend.tf
+s3_bucket_name = "kfai-terraform-state-2" 
+
+# Instance params
+ec2_instance_name = "test-instance"
+tags = {
+    Environment = "dev"
+}
+public_keys = ["ssh-ed25519 AAAAAAAiusbkjs89897thisisafakekeybtwi3yotRl93fGJZbNqFq"]
+instance_type = "cpu"
+disk_size_gb = 100
